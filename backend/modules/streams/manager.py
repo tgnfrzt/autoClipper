@@ -70,7 +70,7 @@ class StreamManagerService:
         self._started_at = time.time()
         self.log_event("SYSTEM", "AutoClipper engine started.")
         await chat_monitor.start()
-        if settings.VLM_AUTO_START and settings.VLM_PROVIDER == "llamacpp":
+        if settings.ENGINE_ENABLED and settings.VLM_AUTO_START and settings.VLM_PROVIDER == "llamacpp":
             asyncio.create_task(asyncio.to_thread(self._boot_vlm))
 
         self._tasks = [

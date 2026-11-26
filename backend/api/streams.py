@@ -13,6 +13,7 @@ from backend.core.database import fetch_all_streamers, get_db, upsert_streamer
 from backend.modules.publishers.view_tracker import sync_all_clip_views
 from backend.modules.streams.discovery import check_twitch_channel_live, check_youtube_target_live
 from backend.modules.streams.manager import stream_manager
+from backend.modules.ai.vision_evaluator import vision_manager
 from backend.api.ai_models import _get_hardware_telemetry
 
 router = APIRouter(prefix="/api/streams", tags=["streams"])
@@ -344,6 +345,11 @@ async def trigger_discovery() -> Dict[str, Any]:
 async def toggle_engine(req: EngineToggleRequest) -> Dict[str, Any]:
     save_settings_to_env({"ENGINE_ENABLED": req.enabled})
     await stream_manager._sync_active_buffers()
+    if settings.VLM_PROVIDER == "llamacpp":
+        if req.enabled and settings.VLM_AUTO_START:
+            asyncio.create_task(asyncio.to_thread(vision_manager.start_local_server))
+        elif not req.enabled:
+            await asyncio.to_thread(vision_manager.stop_local_server)
     return {"success": True, "engine_enabled": req.enabled}
 
 

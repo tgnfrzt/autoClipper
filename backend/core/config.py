@@ -104,14 +104,14 @@ class Settings:
     FFMPEG_PATH: str = _resolve_binary(
         "ffmpeg",
         [
-            r"C:\Users\mihal\Downloads\ffmpeg-master-latest-win64-gpl-shared\ffmpeg-master-latest-win64-gpl-shared\bin\ffmpeg.exe",
+            os.getenv("FFMPEG_PATH", ""),
             r"C:\ffmpeg\bin\ffmpeg.exe",
         ],
     )
     FFPROBE_PATH: str = _resolve_binary(
         "ffprobe",
         [
-            r"C:\Users\mihal\Downloads\ffmpeg-master-latest-win64-gpl-shared\ffmpeg-master-latest-win64-gpl-shared\bin\ffprobe.exe",
+            os.getenv("FFPROBE_PATH", ""),
             r"C:\ffmpeg\bin\ffprobe.exe",
         ],
     )
@@ -299,7 +299,7 @@ def get_reachable_base_url() -> str:
     """
     Returns the most accessible URL for mobile phone review from Discord:
     1. Explicit DISCORD_BASE_URL if configured in .env / settings.
-    2. Primary LAN IP (e.g. http://192.168.0.175:17430) for home Wi-Fi phone access.
+    2. Primary LAN IP (e.g. http://192.168.1.100:17430) for home Wi-Fi phone access.
     3. Tailscale IP if on Tailscale VPN.
     4. Fallback to 127.0.0.1.
     """
